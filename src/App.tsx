@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Award, Download, Flame, Play, RotateCcw, Shield, Trophy, Volume2, VolumeX, Zap } from "lucide-react";
+import { Award, Download, Flame, Monitor, Play, RotateCcw, Shield, Trophy, Volume2, VolumeX, Zap } from "lucide-react";
 import { synth } from "./game/audio";
 import { computeScoutingReport, loadLeaderboard, saveLeaderboardScore } from "./game/coach";
 import {
@@ -160,6 +160,7 @@ function drawArena(ctx: CanvasRenderingContext2D, state: GameState): void {
 }
 
 export default function App() {
+  const isSpectator = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("spectator") === "1";
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const stateRef = useRef<GameState>(createGameState("attract"));
   const inputRef = useRef<InputSnapshot>({
@@ -186,6 +187,23 @@ export default function App() {
   const [tag, setTag] = useState("PRO");
   const [savedScore, setSavedScore] = useState(false);
   const [report, setReport] = useState<ScoutingReport | null>(null);
+
+  // Sync offline local booth leaderboard live across dual monitors (no Wi-Fi required)
+  useEffect(() => {
+    const syncBoard = () => setLeaderboard(loadLeaderboard());
+    window.addEventListener("storage", syncBoard);
+    let bc: BroadcastChannel | null = null;
+    if (typeof BroadcastChannel !== "undefined") {
+      bc = new BroadcastChannel("stratus-rush-booth-board");
+      bc.onmessage = syncBoard;
+    }
+    const poll = isSpectator ? window.setInterval(syncBoard, 1500) : 0;
+    return () => {
+      window.removeEventListener("storage", syncBoard);
+      if (bc) bc.close();
+      if (poll) window.clearInterval(poll);
+    };
+  }, [isSpectator]);
 
   const startMatch = () => {
     stateRef.current = createGameState("playing");
@@ -307,6 +325,11 @@ export default function App() {
     });
     setLeaderboard(updated);
     setSavedScore(true);
+    if (typeof BroadcastChannel !== "undefined") {
+      const bc = new BroadcastChannel("stratus-rush-booth-board");
+      bc.postMessage({ type: "score_updated", ts: Date.now() });
+      bc.close();
+    }
   };
 
   const downloadTrophyCard = () => {
@@ -345,6 +368,63 @@ export default function App() {
     a.click();
   };
 
+  if (isSpectator) {
+    return (
+      <div className="shell" style={{ maxWidth: 1180, paddingTop: 28 }}>
+        <header className="topbar" style={{ marginBottom: 22 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+            <div style={{ width: 52, height: 52, borderRadius: 12, background: "linear-gradient(135deg,#0082d4,#38e8ff)", display: "grid", placeItems: "center", fontWeight: 900, fontSize: 22, color: "#02101d" }}>
+              C9
+            </div>
+            <div>
+              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                <h1 style={{ margin: 0, fontSize: 28 }}>STRATUS RUSH — LIVE BOOTH SPECTATOR BOARD</h1>
+                <span className="pill">100% OFFLINE DUAL-MONITOR SYNC · ZERO WI-FI</span>
+              </div>
+              <div style={{ fontSize: 14, color: "var(--muted)", marginTop: 3 }}>
+                Cloud9 × JetBrains Event Booth Display · Auto-updates instantly via localStorage + BroadcastChannel
+              </div>
+            </div>
+          </div>
+          <a className="btn btn-c9" href={window.location.pathname} style={{ textDecoration: "none" }}>
+            <Play size={15} /> Back to Kiosk Arena
+          </a>
+        </header>
+        <div className="card" style={{ padding: 24 }}>
+          <div style={{ display: "grid", gap: 12 }}>
+            {leaderboard.map((row, idx) => (
+              <div
+                key={`spec-${row.tag}-${row.ts}`}
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  padding: "16px 20px",
+                  borderRadius: 12,
+                  background: idx === 0 ? "rgba(0,168,252,0.22)" : "var(--panel-2)",
+                  border: `1.5px solid ${idx === 0 ? "var(--c9)" : "var(--border)"}`,
+                }}
+              >
+                <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+                  <span className="mono" style={{ fontSize: 28, fontWeight: 900, color: idx === 0 ? "var(--gold)" : "var(--cyan)", width: 52 }}>
+                    #{idx + 1}
+                  </span>
+                  <div>
+                    <div className="mono" style={{ fontSize: 24, fontWeight: 900, color: "#fff" }}>{row.tag}</div>
+                    <div style={{ fontSize: 13.5, color: "var(--muted)" }}>
+                      {row.rank} · {row.accuracy}% Flick Accuracy · Peak Combo x{comboMultiplier(row.peakCombo)} {row.bossClear ? "· APEX BOSS CLEARED ★" : ""}
+                    </div>
+                  </div>
+                </div>
+                <strong className="mono" style={{ fontSize: 30, color: "var(--gold)" }}>{row.score.toLocaleString()} PTS</strong>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="shell">
       <header className="topbar">
@@ -363,6 +443,13 @@ export default function App() {
           </div>
         </div>
         <div style={{ display: "flex", gap: 8 }}>
+          <button
+            className="btn"
+            title="Open live offline leaderboard on a 2nd booth monitor (zero Wi-Fi required)"
+            onClick={() => window.open(`${window.location.pathname}?spectator=1`, "_blank", "noopener")}
+          >
+            <Monitor size={15} /> 2nd Monitor Board
+          </button>
           <button
             className="btn"
             onClick={() => {
