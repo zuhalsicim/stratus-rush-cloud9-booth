@@ -189,6 +189,7 @@ export default function App() {
 
   const startMatch = () => {
     stateRef.current = createGameState("playing");
+    setHud({ phase: "playing", score: 0, combo: 0, hp: 5, overdrive: 30, timeLeft: 60, act: 1 });
     setReport(null);
     setSavedScore(false);
   };
