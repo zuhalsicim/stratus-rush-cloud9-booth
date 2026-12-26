@@ -1,7 +1,9 @@
 # ☁️⚡ STRATUS RUSH — Sky's The Limit Booth Blitz
 
-> **Cloud9 x JetBrains: Sky's The Limit Hackathon 2026 — Category 3: Event Mini Game**  
+> **Cloud9 x JetBrains: Sky's The Limit Hackathon 2026 — Category 3: Event Mini Game + \$1,000 Best AI-Powered Workflow Story Bonus**  
 > **Play Live Instantly**: https://stratus-rush-cloud9.sicimzuhal.workers.dev  
+> **Recorded Gameplay Video (`v1.0.0`)**: https://github.com/zuhalsicim/stratus-rush-cloud9-booth/releases/tag/v1.0.0  
+> **Best AI-Powered Workflow Case Study**: [AI_WORKFLOW_CASE_STUDY.md](https://github.com/zuhalsicim/stratus-rush-cloud9-booth/blob/main/AI_WORKFLOW_CASE_STUDY.md)  
 > A 60fps, zero-install, 100% original-IP esports arcade micro-arena designed specifically for a **live physical Cloud9 event booth** — featuring Kiosk Attract Mode (autonomous AI pilot), Phase-Clutch Slow-Mo, Cloudburst Overdrive, Act 3 Apex Overlord Boss, Procedural WebAudio Synth, Gamepad + Mouse/Keyboard support, Live Booth Leaderboard, AI Post-Match Esports Telemetry Coach, and Downloadable PNG Trophy Cards.
 
 ![STRATUS RUSH Live Arena](docs/screenshot.png)
