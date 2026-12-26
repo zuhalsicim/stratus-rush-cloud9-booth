@@ -1,0 +1,58 @@
+:root {
+  --bg: #040914;
+  --panel: #0a1426;
+  --panel-2: #0f1d36;
+  --border: #1d355d;
+  --c9: #00a8fc;
+  --cyan: #38e8ff;
+  --text: #f0f9ff;
+  --muted: #8fb0d8;
+  --rose: #f43f5e;
+  --gold: #fbbf24;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(0, 168, 252, 0.18), transparent 45%), var(--bg);
+  color: var(--text);
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  user-select: none;
+}
+.mono { font-family: "JetBrains Mono", Consolas, monospace; }
+.shell { max-width: 1320px; margin: 0 auto; padding: 14px 18px 36px; }
+.topbar {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 12px 18px; border-radius: 14px; background: rgba(10, 20, 38, 0.92); border: 1px solid var(--border);
+}
+.arena-layout { display: grid; grid-template-columns: 1fr 310px; gap: 14px; margin-top: 14px; align-items: start; }
+@media (max-width: 1060px) { .arena-layout { grid-template-columns: 1fr; } }
+.card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+.stage-wrap {
+  position: relative; border-radius: 14px; overflow: hidden; border: 2px solid var(--c9);
+  box-shadow: 0 0 36px rgba(0, 168, 252, 0.25); background: #030711;
+}
+.overlay {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: radial-gradient(circle, rgba(4, 9, 20, 0.72), rgba(4, 9, 20, 0.9));
+  padding: 24px; text-align: center;
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--panel-2); color: var(--text); font-weight: 700; font-size: 13.5px; cursor: pointer;
+}
+.btn-c9 {
+  background: linear-gradient(135deg, #0082d4, #00a8fc, #38e8ff);
+  border-color: #7eeeff; color: #02101d; box-shadow: 0 0 24px rgba(0, 168, 252, 0.5);
+}
+.hud-bar {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 10px;
+}
+.hud-cell {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px;
+}
+.pill {
+  display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px;
+  font-size: 11px; font-weight: 800; letter-spacing: 0.04em;
+  background: rgba(0, 168, 252, 0.16); color: var(--cyan); border: 1px solid rgba(56, 232, 255, 0.4);
+}
